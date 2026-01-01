@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Record Manager</title>
+</head>
+<body>
+    <h2>Student Record Manager</h2>
+
+<button onclick="showStudents()">Display Students</button>
+
+<div id="output"></div>
+
+<script>
+    // Student Constructor
+    function Student(name, roll, marks) {
+        this.name = name;
+        this.roll = roll;
+        this.marks = marks;
+    }
+
+    // Prototype method to calculate grade
+    Student.prototype.getGrade = function () {
+        if (this.marks >= 90) return "A";
+        else if (this.marks >= 75) return "B";
+        else if (this.marks >= 50) return "C";
+        else return "F";
+    };
+
+    // Array to store students
+    let students = [
+        new Student("Rahul", 1, 85),
+        new Student("Anita", 2, 92),
+        new Student("Kiran", 3, 48)
+    ];
+
+    // Display students
+    function showStudents() {
+        let output = "<h3>Student List</h3>";
+
+        students.forEach(function (s) {
+            output += `
+                Name: ${s.name} <br>
+                Roll No: ${s.roll} <br>
+                Marks: ${s.marks} <br>
+                Grade: ${s.getGrade()} <br><br>
+            `;
+        });
+
+        document.getElementById("output").innerHTML = output;
+    }
+</script>
+</body>
+</html>

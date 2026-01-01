@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management System</title>
+<style>
+        table {
+            border-collapse: collapse;
+            width: 60%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <h2>Employee Management System</h2>
+
+<button onclick="increaseSalary()">Increase Salary by 10%</button>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Position</th>
+            <th>Salary</th>
+        </tr>
+    </thead>
+    <tbody id="employeeTable"></tbody>
+</table>
+
+<script>
+    // Constructor Function
+    function Employee(name, position, salary) {
+        this.name = name;
+        this.position = position;
+        this.salary = salary;
+
+        // Method to increase salary
+        this.increaseSalary = function (percent) {
+            this.salary += this.salary * percent / 100;
+        };
+    }
+
+    // Store employees in an array
+    let employees = [
+        new Employee("Rahul", "Manager", 50000),
+        new Employee("Anita", "Developer", 40000),
+        new Employee("Karan", "Designer", 35000)
+    ];
+
+    // Display employees in table
+    function displayEmployees() {
+        let table = document.getElementById("employeeTable");
+        table.innerHTML = "";
+
+        for (let emp of employees) {
+            table.innerHTML += `
+                <tr>
+                    <td>${emp.name}</td>
+                    <td>${emp.position}</td>
+                    <td>₹${emp.salary.toFixed(2)}</td>
+                </tr>
+            `;
+        }
+    }
+
+    // Increase salary of all employees
+    function increaseSalary() {
+        for (let emp of employees) {
+            emp.increaseSalary(10);
+        }
+        displayEmployees();
+    }
+
+    // Initial display
+    displayEmployees();
+</script>
+
+</body>
+</html>

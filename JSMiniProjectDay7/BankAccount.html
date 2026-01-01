@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Account Management</title>
+<style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 20px;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            border-radius: 5px;
+        }
+        input, button {
+            width: 100%;
+            margin: 5px 0;
+            padding: 8px;
+        }
+        p {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+    <h3>Bank Account</h3>
+
+    <input type="number" id="amount" placeholder="Enter amount">
+
+    <button onclick="depositMoney()">Deposit</button>
+    <button onclick="withdrawMoney()">Withdraw</button>
+
+    <p id="balance"></p>
+</div>
+
+<script>
+    // BankAccount Constructor
+    function BankAccount(accountNumber, balance) {
+        this.accountNumber = accountNumber;
+        this.balance = balance;
+
+        this.deposit = function(amount) {
+            this.balance += amount;
+        };
+
+        this.withdraw = function(amount) {
+            if (amount <= this.balance) {
+                this.balance -= amount;
+                return true;
+            } else {
+                return false;
+            }
+        };
+    }
+
+    // Create account
+    let account = new BankAccount(101, 5000);
+
+    // Display balance
+    function showBalance() {
+        document.getElementById("balance").innerText =
+            "Balance: ₹" + account.balance;
+    }
+
+    showBalance();
+
+    // Deposit function
+    function depositMoney() {
+        let amt = Number(document.getElementById("amount").value);
+        if (amt > 0) {
+            account.deposit(amt);
+            showBalance();
+        }
+    }
+
+    // Withdraw function
+    function withdrawMoney() {
+        let amt = Number(document.getElementById("amount").value);
+        if (!account.withdraw(amt)) {
+            alert("Insufficient Balance");
+        }
+        showBalance();
+    }
+</script>
+</body>
+</html>

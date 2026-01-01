@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+<style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        input, button {
+            margin: 5px;
+            padding: 6px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            border: 1px solid #000;
+            padding: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h2>📚 Library Management System</h2>
+
+<!-- Add Book -->
+<input type="text" id="title" placeholder="Book Title">
+<input type="text" id="author" placeholder="Author">
+<input type="number" id="year" placeholder="Year">
+<button onclick="addBook()">Add Book</button>
+
+<br>
+
+<!-- Search Book -->
+<input type="text" id="search" placeholder="Search by Title">
+<button onclick="searchBook()">Search</button>
+<button onclick="displayBooks()">Show All</button>
+
+<!-- Display Table -->
+<table>
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Year</th>
+        </tr>
+    </thead>
+    <tbody id="bookList"></tbody>
+</table>
+
+<script>
+    // Book Constructor
+    function Book(title, author, year) {
+        this.title = title;
+        this.author = author;
+        this.year = year;
+    }
+
+    // Book storage
+    let books = [];
+
+    // Add book
+    function addBook() {
+        let title = document.getElementById("title").value;
+        let author = document.getElementById("author").value;
+        let year = document.getElementById("year").value;
+
+        let newBook = new Book(title, author, year);
+        books.push(newBook);
+
+        displayBooks();
+        clearInputs();
+    }
+
+    // Display books
+    function displayBooks(list = books) {
+        let table = document.getElementById("bookList");
+        table.innerHTML = "";
+
+        list.forEach(book => {
+            table.innerHTML += `
+                <tr>
+                    <td>${book.title}</td>
+                    <td>${book.author}</td>
+                    <td>${book.year}</td>
+                </tr>`;
+        });
+    }
+
+    // Search by title
+    function searchBook() {
+        let searchText = document.getElementById("search").value.toLowerCase();
+        let filteredBooks = books.filter(book =>
+            book.title.toLowerCase().includes(searchText)
+        );
+        displayBooks(filteredBooks);
+    }
+
+    // Clear input fields
+    function clearInputs() {
+        document.getElementById("title").value = "";
+        document.getElementById("author").value = "";
+        document.getElementById("year").value = "";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping cart</title>
+<style>
+    body { font-family: Arial; }
+    li { margin: 5px 0; }
+  </style>
+</head>
+<body>
+    <h2>Shopping Cart</h2>
+
+<input type="text" id="itemName" placeholder="Item name">
+<input type="number" id="itemPrice" placeholder="Price">
+<button onclick="addItem()">Add Item</button>
+
+<h3>Cart Items</h3>
+<ul id="cartList"></ul>
+
+<h3>Total: ₹<span id="total">0</span></h3>
+
+<script>
+  let cart = [];
+
+  function addItem() {
+    let name = document.getElementById("itemName").value;
+    let price = Number(document.getElementById("itemPrice").value);
+
+    if (name === "" || price <= 0) {
+      alert("Enter valid item and price");
+      return;
+    }
+
+    cart.push({ name, price });
+    displayCart();
+  }
+
+  function removeItem(index) {
+    cart.splice(index, 1);
+    displayCart();
+  }
+
+  function displayCart() {
+    let list = document.getElementById("cartList");
+    let total = 0;
+    list.innerHTML = "";
+
+    cart.forEach((item, index) => {
+      total += item.price;
+      list.innerHTML += `
+        <li>
+          ${item.name} - ₹${item.price}
+          <button onclick="removeItem(${index})">Remove</button>
+        </li>`;
+    });
+
+    document.getElementById("total").innerText = total;
+  }
+</script>
+</body>
+</html>
